@@ -1,5 +1,93 @@
 # Changelog
 
+## 1.2.0 — 2026-11-03
+
+Public minor release after `1.1.2`. Intermediate local packs (`1.1.3` and
+pre-release `1.2.0` builds) are not published separately.
+
+### Changed
+- Stable monthly urlset parts per provider (`articles/`, `video/`, `business/`,
+  `events/`) under one root `sitemap.xml` (no nested provider indexes)
+- Removed `hot_window_months`; Current = open UTC month; History seals older
+  months from Tools; Google News stays independent
+- Current jobs seal-pass recent unsealed months before rebuilding the open month
+- Sealed-month ledger table `#__devartsitemaps_months`
+- Identical sitemap publishes keep existing files when sha256 matches
+- Archive Scheduled Task retired (existing rows disabled on update); Current
+  Month keeps routine id `devartsitemaps.hotwindow`
+- Legacy `live/` + `archive/` layout migrates by rename into provider folders
+- Sitemap parts rotate before the 50 MiB protocol limit (soft ~48 MiB);
+  oversized XML is rejected before publish
+- Job claims use MariaDB/MySQL `GET_LOCK` around the claim UPDATE
+- Rebuild From Start resets the sealed ledger only and keeps existing month
+  files until History rewrites them; Clear remains destructive
+- Google News Tools build is async (start/continue/stop/progress) and can run
+  while History is building
+- Includes unpublished `1.1.3` hardening: stepped Current UI, archive progress
+  in admin cache, chunked association lookups, deferred archive diagnostics,
+  and related Tools/docs cleanups
+
+### Fixed
+- Successful empty month builds clear stale month parts (no infinite stale URLs)
+- Month rollover no longer risks dropping content that never moved live→archive
+- History cursor follows contiguous sealed months so Current seal-pass cannot
+  mark History complete early
+- Scheduled Current Month runs all enabled providers (articles, video,
+  business, events), not only articles
+- Current finalize uses the job's frozen open-month label across month
+  boundaries
+- Seal-pass includes empty lookback months that still have on-disk parts or an
+  open ledger row
+- Root `sitemap.xml` excludes retiring month parts before orphan cleanup
+  (3→1 / 1→0 no longer leave broken index refs)
+- Scheduled Current/News tasks return `KNOCKOUT` when `BuildResult.success` is
+  false (partial provider failure is no longer reported as OK)
+- Month part writers flush and measure size every 100 URLs (not per URL), and
+  every URL once a part reaches ~40 MiB, keeping the 48→50 MiB margin
+- History Rebuild From Start is provider-aware and blocks clearly when another
+  History worker is running
+- Google News job file count reports `news.xml` only
+
+### Notes
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install/update only through `pkg_devartsitemaps`
+- For production CLI/scheduler builds, set Options `sitemap_base_url` or Joomla
+  `live_site`
+
+## 1.1.3 — 2026-11-02 (Pack A + Pack B)
+
+Unpublished intermediate local pack; changes are included in public `1.2.0`.
+
+### Fixed
+- Archive reconcile refreshes events indexes with video and business
+- `registerFile` skips missing files instead of calling `filesize`/`hash_file`
+- Empty recent/current builds no longer wipe existing live/provider files
+- Articles `hasContent` without date filters uses `LIMIT 1` instead of `COUNT(*)`
+
+### Changed
+- Archive start defers expensive count/date-range diagnostics until no pending
+  month remains, and logs them on the completed diagnostic job
+- New installs / newly created profiles default `hot_window_months` to `2`
+  (existing profile settings unchanged)
+- Removed unused `buildIndex` stub and empty `scripts/clean-builds.php`
+- Fixed duplicate `FileManager::cleanupByPrefix` docblock
+- Documented Nginx `.tmp` deny, Cloudflare cache guidance, and optional
+  large-site `#__content` index in `docs/architecture.md`
+- Archive progress JSON moved to `administrator/cache/com_devartsitemaps`
+- Daily auto-prune also removes stale `.tmp` scratch XML
+- Association `IN()` lookups are chunked; batch heartbeats update `touched`
+- Invalid URL warnings include a first sample URL
+- Component installer no longer force-sets `published`/`is_default` on update
+- Recent/current builds are stepped one hot-window month per request with
+  Archive-style progress UI (Start/Continue/Stop); Build All Current chains
+  providers asynchronously
+- Build Tools clarifies that updates are static and driven by manual builds or
+  Joomla Scheduled Tasks (not calendar auto-rollover)
+
+### Notes
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install/update only through `pkg_devartsitemaps`
+
 ## 1.1.2 — 2026-10-23
 
 ### Fixed

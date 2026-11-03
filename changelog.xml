@@ -4,6 +4,68 @@
     <changelog>
         <element>pkg_devartsitemaps</element>
         <type>package</type>
+        <version>1.2.0</version>
+        <fix>
+            <item>Month rollover no longer depends on live→archive file moves; Current seal-pass finalizes recent unsealed months before rebuilding the open month.</item>
+            <item>Successful empty month builds clear that month's parts instead of leaving stale URLs.</item>
+            <item>History cursor follows contiguous sealed months from the oldest content so Current seal-pass cannot mark History as already complete.</item>
+            <item>Scheduled Current Month runs all enabled providers (articles, video, business, events), not only articles.</item>
+            <item>Current finalize uses the job's frozen open-month label across month boundaries.</item>
+            <item>Seal-pass includes empty lookback months that still have on-disk parts or an open ledger row.</item>
+            <item>Rebuild From Start resets the sealed ledger only and keeps existing month files until History rewrites them; Clear remains destructive.</item>
+            <item>History Rebuild From Start is provider-aware and blocks with a clear message when another History worker is running.</item>
+            <item>Google News Tools build is async (start/continue/stop/progress) and can run while History is building.</item>
+            <item>Google News job file count reports news.xml only (root sitemap.xml refresh is no longer counted as a second file).</item>
+            <item>Sitemap parts rotate before the 50 MiB protocol limit (soft ~48 MiB) and oversized XML is rejected before publish.</item>
+            <item>Root sitemap.xml excludes retiring month parts before orphan cleanup, then deletes orphans after the new index is live (Current seal-pass, open-month finalize, History).</item>
+            <item>Job claims use MariaDB/MySQL GET_LOCK around the claim UPDATE for a hard single-winner slot (lock released immediately after claim).</item>
+            <item>Scheduled Current Month and Google News tasks return failure status when BuildResult.success is false (partial provider failure is no longer reported as OK).</item>
+            <item>Month part writers flush and measure on-disk size every 100 URLs, and every URL once a part reaches ~40 MiB, within the 48–50 MiB soft/hard margin.</item>
+        </fix>
+        <change>
+            <item>Stable monthly parts under articles/, video/, business/, events/ with a single root sitemap.xml (provider *-index.xml files removed).</item>
+            <item>Shared job-field whitelist helper and archive-job delete helper in BuildManager (no behavior change).</item>
+            <item>Removed hot_window_months; the open UTC calendar month is Current; History fills older sealed months from Tools.</item>
+            <item>Added sealed-month ledger (#__devartsitemaps_months); identical XML publishes skip rewrite when sha256 matches.</item>
+            <item>Scheduled Tasks: Current Month keeps routine id hotwindow and refreshes every enabled provider; Archive routine is retired and existing archive tasks are disabled on update; News stays independent.</item>
+            <item>Idempotent migration renames legacy live/ and archive/ parts into provider folders and updates file ledger paths.</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+</item>
+            <item>Install and update only through pkg_devartsitemaps.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartsitemaps</element>
+        <type>package</type>
+        <version>1.1.3</version>
+        <fix>
+            <item>Archive reconcile now refreshes events indexes together with video and business.</item>
+            <item>registerFile skips missing files instead of calling filesize/hash_file on absent paths.</item>
+            <item>Empty recent/current builds no longer wipe previously published live/provider sitemap files or metadata.</item>
+            <item>Articles hasContent without date filters uses LIMIT 1 instead of COUNT(*).</item>
+        </fix>
+        <change>
+            <item>Archive start defers expensive count/date-range diagnostics until no pending month remains, and logs them on the completed diagnostic job.</item>
+            <item>New installs and newly created profiles default hot_window_months to 2; existing profile settings are unchanged.</item>
+            <item>Removed unused buildIndex stub and empty scripts/clean-builds.php; fixed duplicate FileManager docblock.</item>
+            <item>Documented Nginx .tmp deny, Cloudflare cache guidance, and optional large-site #__content index.</item>
+            <item>Archive progress JSON moved to administrator/cache/com_devartsitemaps; stale .tmp scratch XML is pruned with daily auto-retention.</item>
+            <item>Association alternate lookups chunk IN() lists; build batches heartbeat touched before/after fetchBatch; invalid URL logs include a first sample.</item>
+            <item>Component installer no longer force-sets published/is_default on an existing profile.</item>
+            <item>Recent/current builds are stepped one hot-window month per request with Archive-style progress UI (Start/Continue/Stop), including Build All Current chaining.</item>
+            <item>Build Tools states clearly that sitemap updates are static and driven by manual builds or Joomla Scheduled Tasks, not calendar auto-rollover.</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+</item>
+            <item>Install and update only through pkg_devartsitemaps.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartsitemaps</element>
+        <type>package</type>
         <version>1.1.2</version>
         <fix>
             <item>Fresh install postflight loads MaintenanceManager from disk so retention indexes can be ensured before the component PSR-4 autoloader is registered.</item>

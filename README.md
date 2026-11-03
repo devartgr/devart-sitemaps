@@ -10,7 +10,7 @@ outside normal frontend rendering.
 
 ## Package
 
-Current public version: **`1.1.2`**
+Current public version: **`1.2.0`**
 
 Contains:
 
@@ -22,10 +22,11 @@ Contains:
 - Scheduler plugin `plg_task_devartsitemaps`
 
 The package provides an administrator dashboard, provider discovery,
-batch-based recent and archive sitemap generation, a dedicated Google News
-sitemap, provider-specific clear and rebuild flows, Joomla Scheduled Tasks
-integration, static sitemap file output, and a root sitemap that references
-final sitemap files directly. Provider plugins remain independently
+batch-based Current (open UTC month) and History sitemap generation, a
+dedicated Google News sitemap, provider-specific clear and rebuild flows,
+Joomla Scheduled Tasks integration, static sitemap file output, and a single
+root `sitemap.xml` that references monthly provider parts under `articles/`,
+`video/`, `business/`, and `events/`. Provider plugins remain independently
 discoverable through the `devartsitemap` plugin group.
 
 Fifteen administrator language packs are included (`en-GB`, `el-GR`, `fr-FR`,
