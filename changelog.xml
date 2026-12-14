@@ -1,5 +1,23 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <changelogs>
+    <changelog>
+        <element>pkg_devartsitemaps</element>
+        <type>package</type>
+        <version>1.2.1</version>
+        <change>
+            <item>First-party code licensed under GNU GPL version 3 or later (GPL-3.0-or-later)</item>
+            <item>Full GPL-3.0 license text shipped in the package ZIP and every inner extension ZIP</item>
+            <item>GitHub repository renamed to devartgr/devart-sitemaps — update server, changelog, and info URLs updated</item>
+            <item>Package install/update migrates the Joomla update site from the legacy GitHub path to devart-sitemaps and keeps a single update site row</item>
+            <item>Administrator Dashboard: GitHub / JED / Demo hubs plus project support note</item>
+            <item>Update server description clarified for Joomla Extensions</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartsitemaps package only</item>
+        </note>
+    </changelog>
+
 
     <changelog>
         <element>pkg_devartsitemaps</element>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.1 — 2026-12-14
+
+- Relicensed first-party code to GNU GPL version 3 or later (`GPL-3.0-or-later`)
+- Ship the full GPL-3.0 license text in the repository, package ZIP, and every inner extension ZIP
+- GitHub repository renamed to `devartgr/devart-sitemaps` — update server, changelog, and info URLs updated
+- Package install/update migrates the Joomla update site from the legacy GitHub path to `devart-sitemaps` and keeps a single `#__update_sites` row
+- Administrator Dashboard: GitHub / JED / Demo hubs plus project support note
+- Update server description clarified for Joomla Extensions
+
 ## 1.2.0 — 2026-11-03
 
 Public minor release after `1.1.2`. Intermediate local packs (`1.1.3` and
