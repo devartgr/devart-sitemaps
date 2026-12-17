@@ -3,6 +3,29 @@
     <changelog>
         <element>pkg_devartsitemaps</element>
         <type>package</type>
+        <version>1.2.2</version>
+        <change>
+            <item>Auto-detect public sitemap base URL from trusted administrator requests and persist detected_sitemap_base_url (manual Options override remains optional)</item>
+            <item>Generation root order: sitemap_base_url → live_site / --live-site → detected → trusted admin request; CLI/scheduler skips safely when none are available</item>
+            <item>Article and hreflang locs use relative Route + SiteUrlResolver::absoluteUrl (same host as other providers; external media/CDN URLs unchanged)</item>
+            <item>Dashboard shows selected public URL, source, Rediscover action, mixed-host warning; Options Save preserves detected URL</item>
+            <item>reconcileArchiveCompletion is a no-op without a generation root; rebuildArchiveFromStart checks the root before any ledger reset</item>
+            <item>Subdirectory installs: absoluteUrl strips the real installation path for router inputs; same-host absolute URLs strip the public mount once, or the install path once when the public mount is non-root (root public mount keeps already-canonical paths)</item>
+            <item>Persisted detected URL clears the Joomla _system component cache; failed store does not leave a false in-memory detected value</item>
+            <item>CLI --live-site is honoured in the generation root chain</item>
+            <item>Database queries use createQuery() instead of deprecated getQuery(true)</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3+</item>
+            <item>Install or update using the full pkg_devartsitemaps package only</item>
+            <item>Safe update from 1.2.1 / 1.2.0</item>
+        </note>
+    </changelog>
+
+
+    <changelog>
+        <element>pkg_devartsitemaps</element>
+        <type>package</type>
         <version>1.2.1</version>
         <change>
             <item>First-party code licensed under GNU GPL version 3 or later (GPL-3.0-or-later)</item>

@@ -5,7 +5,7 @@ outside normal frontend rendering.
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.2.1-orange)
+![Release](https://img.shields.io/badge/Version-1.2.2-orange)
 ![License](https://img.shields.io/badge/License-GPL--3.0--or--later-blue)
 
 ---
@@ -35,18 +35,22 @@ Fifteen administrator language packs are included (`en-GB`, `el-GR`, `fr-FR`,
 
 ---
 
-## Version 1.2.1
+## Version 1.2.2
 
-DevArt Sitemaps **1.2.1** moves to GPL-3.0-or-later, points update metadata at
-the renamed GitHub repo `devartgr/devart-sitemaps`, and adds Dashboard GitHub /
-JED / Demo hubs.
+DevArt Sitemaps **1.2.2** auto-detects the public site URL from trusted
+administrator requests, keeps an optional manual override, and avoids silent
+wrong-host writes from CLI or Scheduled Tasks.
 
 ### What's new
 
-- SPDX `GPL-3.0-or-later` on manifests and first-party code
-- Full GNU GPL v3 text as `LICENSE.txt` in the repository and installable package
-- Update server / changelog / info URLs use `https://github.com/devartgr/devart-sitemaps`
-- Administrator Dashboard: GitHub, JED, and Demo hubs plus a project support note
+- Generation root order: Options override → CLI `--live-site` / Joomla `live_site` → saved detected URL → trusted admin request
+- Auto-detect persists only from authenticated administrator / installer contexts (cache-safe)
+- Dashboard shows selected URL, source, Rediscover action, and mixed-host warnings
+- Article / hreflang locs use relative routing + subdirectory-safe `absoluteUrl` (external media/CDN unchanged)
+- Same-host absolute URLs: one public-mount strip (or install-path strip when mount is non-root); root public mount keeps already-canonical paths
+- CLI / scheduler skips safely when no public URL is available; published XML stays intact
+- Database layer uses `createQuery()` (Joomla 6 deprecation cleanup)
+- Continues 1.2.1: GPL-3.0-or-later, renamed GitHub repo, Dashboard GitHub / JED / Demo hubs
 
 ### Requirements
 
@@ -56,11 +60,11 @@ JED / Demo hubs.
 ### Safe update
 
 Install or update using the full `pkg_devartsitemaps` package only. Safe update
-from **1.2.0**.
+from **1.2.1** / **1.2.0**.
 
-For production CLI or Scheduled Task builds, set Options
-`Public sitemap base URL` (`sitemap_base_url`) or Joomla `live_site` so
-generated locs do not depend on a request-derived host.
+Open the administrator Dashboard once after update so the public URL can be
+auto-detected for later CLI or Scheduled Task builds. Optional: set Options
+`Public sitemap base URL` or Joomla `live_site` as a manual override.
 
 ---
 
@@ -68,7 +72,7 @@ generated locs do not depend on a request-derived host.
 
 Latest package:
 
-`pkg_devartsitemaps_v1.2.1.zip`
+`pkg_devartsitemaps_v1.2.2.zip`
 
 GitHub releases:
 
@@ -76,7 +80,7 @@ https://github.com/devartgr/devart-sitemaps/releases
 
 Direct download:
 
-https://github.com/devartgr/devart-sitemaps/releases/download/v1.2.1/pkg_devartsitemaps_v1.2.1.zip
+https://github.com/devartgr/devart-sitemaps/releases/download/v1.2.2/pkg_devartsitemaps_v1.2.2.zip
 
 ---
 

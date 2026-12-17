@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.2 — 2026-12-17
+
+- Auto-detect public sitemap base URL from trusted administrator requests; optional Options override
+- Generation root order: `sitemap_base_url` → CLI `--live-site` / `live_site` → detected → trusted admin request; CLI/scheduler skips safely when none are available
+- Article / hreflang locs use relative Route + `SiteUrlResolver::absoluteUrl` (same host as other providers; external media/CDN unchanged)
+- Subdirectory installs: `absoluteUrl` strips the real installation path for router inputs; same-host absolute URLs strip the public mount once (or the install path once when the public mount is non-root); root public mount keeps already-canonical paths
+- Persist detected URL clears Joomla `_system` component cache; failed store does not mutate in-memory params
+- Dashboard: selected URL, source, Rediscover, mixed-host warning; Options Save preserves detected URL
+- `reconcileArchiveCompletion` / `rebuildArchiveFromStart` guard generation root before writes/resets
+- CLI `--live-site` is honoured in the generation root chain
+- Database queries use `createQuery()` instead of deprecated `getQuery(true)` (SM-02)
+
 ## 1.2.1 — 2026-12-14
 
 - Relicensed first-party code to GNU GPL version 3 or later (`GPL-3.0-or-later`)
